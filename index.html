@@ -9,6 +9,9 @@
 <link rel="canonical" href="https://alexander-stelzer-website-0194a50cc.vercel.app/">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="de_AT">
+<meta property="og:locale:alternate" content="en_GB">
+<link rel="alternate" hreflang="de" href="https://alexander-stelzer-website-0194a50cc.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://alexander-stelzer-website-0194a50cc.vercel.app/?lang=en">
 <meta property="og:title" content="Alexander Stelzer · Controlling-Automatisierung mit Power BI und VBA">
 <meta property="og:description" content="Financial Controller in der Bahnlogistik (LTE-Group). Offen für Controlling- und BI-Rollen im Raum Wien / Wiener Neustadt.">
 <meta property="og:url" content="https://alexander-stelzer-website-0194a50cc.vercel.app/">
@@ -101,6 +104,18 @@
   .btn-ghost { border-color: var(--line); color: var(--text); background: transparent; }
   .btn-ghost:hover { border-color: var(--muted); }
   .btn-sm { padding: 8px 14px; font-size: 14px; }
+  .head-right { display: flex; align-items: center; gap: 12px; }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
+  .lang button { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; min-width: 36px; height: 30px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+  .lang button:hover { color: var(--text); }
+  .lang button[aria-pressed="true"] { background: var(--line); color: var(--amber); }
+  .brand { white-space: nowrap; }
+  @media (max-width: 420px) {
+    header.top .wrap { gap: 10px; }
+    .head-right { gap: 8px; }
+    .lang button { min-width: 30px; padding: 0 6px; }
+    header.top .btn-sm { padding: 8px 10px; }
+  }
 
   /* Hero */
   .hero { padding: 40px 0 48px; border-bottom: 1px solid var(--line); }
@@ -255,7 +270,13 @@
       <a href="#erfahrung">Erfahrung</a>
       <a href="#projekte">Projekte</a>
     </nav>
-    <a class="btn btn-amber btn-sm" href="#kontakt">Kontakt</a>
+    <div class="head-right">
+      <div class="lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-amber btn-sm" href="#kontakt">Kontakt</a>
+    </div>
   </div>
 </header>
 
@@ -448,6 +469,84 @@
 
 <script>
   (function () {
+    /* Sprache: Deutsch steht im HTML, Englisch hier. Schlüssel = deutscher Text (Leerraum zusammengefasst).
+       Fehlt ein Eintrag, bleibt der deutsche Text stehen – neue Texte also hier mitpflegen. */
+    var EN = {
+      'Hauptnavigation': 'Main navigation', 'Über mich': 'About', 'Erfahrung': 'Experience', 'Projekte': 'Projects', 'Kontakt': 'Contact',
+      'Offen für Controlling- & BI-Rollen · Raum Wien / Wiener Neustadt': 'Open to controlling & BI roles · Vienna / Wiener Neustadt area',
+      'Ich automatisiere Controlling-Reporting mit Power BI und VBA.': 'I automate controlling reports with Power BI and VBA.',
+      'Financial Controller in der Bahnlogistik bei der': 'Financial Controller in rail logistics at',
+      '. Zuletzt: 15 h manueller Monatsaufwand im Controlling eliminiert.': '. Most recently: eliminated 15 hours of manual controlling work per month.',
+      'E-Mail schreiben': 'Send an email', 'Lebenslauf (PDF)': 'CV (PDF, German)',
+      'Neudörfl · Raum Wiener Neustadt, AT': 'Neudörfl · Wiener Neustadt area, Austria', 'Deutsch · Englisch': 'German · English',
+      'Porträt von Alexander Stelzer im weißen Hemd vor hellgrauem Studiohintergrund': 'Portrait of Alexander Stelzer in a white shirt against a light grey studio background',
+      'Controlling · BI · Automatisierung': 'Controlling · BI · Automation', 'Kennzahlen': 'Key figures',
+      'weniger manueller Aufwand pro Monat durch automatisierte Controlling-Prozesse.': 'less manual work per month through automated controlling processes.',
+      'Zur Fallstudie': 'See the case study',
+      'Jahre Berufserfahrung in Controlling, Audit, Buchhaltung und IT-Analyse': 'years of experience in controlling, audit, accounting and IT analysis',
+      'aktive Dashboards mit': 'active dashboards with', '[Anzahl]': '[number]', 'Nutzern im Reporting': 'users in reporting',
+      'Vom Maschinenbau ins Controlling.': 'From mechanical engineering to controlling.',
+      'Ich bin Alex und arbeite als Financial Controller bei der LTE-Group, einem europäischen Bahnlogistik-Unternehmen. Dort baue ich die BI-Dashboards, automatisiere Controlling-Prozesse und erstelle das monatliche Reporting für die Geschäftsführung.': 'I’m Alex, a Financial Controller at LTE-Group, a European rail logistics company. I build the BI dashboards there, automate controlling processes and prepare the monthly reporting for the management board.',
+      'Angefangen habe ich an der HTL Wiener Neustadt mit Maschinenbau und Schwerpunkt Automatisierungstechnik. Danach kamen der Bachelor Business Consultancy International (International Accounting & Finance) und berufsbegleitend der Master in Controlling & Business Intelligence an der FH Wiener Neustadt.': 'I started in mechanical engineering with a focus on automation technology at HTL Wiener Neustadt, a technical college. Then came a bachelor’s in Business Consultancy International (International Accounting & Finance) and, alongside work, a master’s in Controlling & Business Intelligence at FH Wiener Neustadt, a university of applied sciences.',
+      'Vor dem Controlling war ich in der Kreditorenbuchhaltung bei Schindler und in der Fondsprüfung bei BDO. Ich kenne Zahlen also aus drei Blickwinkeln: wie sie gebucht, wie sie geprüft und wie sie ausgewertet werden.': 'Before controlling, I worked in accounts payable at Schindler and in fund audit at BDO. So I know figures from three angles: how they are booked, how they are audited and how they are analysed.',
+      'SAP Analytics Cloud (Grundlagen)': 'SAP Analytics Cloud (basics)', 'SAP / BMD (Grundlagen)': 'SAP / BMD (basics)', 'Sprachen': 'Languages',
+      'Stationen': 'Career', '06/2023 – heute': '06/2023 – present', 'LTE-Group · Bahnlogistik': 'LTE-Group · Rail logistics',
+      'BI-Dashboards für das Performance-Tracking entwickelt, Controlling-Prozesse automatisiert, verantwortlich für das Reporting an die Geschäftsführung. Bis 06/2025 in Teilzeit neben dem Master, seit 07/2025 in Vollzeit.': 'Built BI dashboards for performance tracking, automated controlling processes, responsible for reporting to the management board. Part-time alongside my master’s until 06/2025, full-time since 07/2025.',
+      'BDO Austria · Wien': 'BDO Austria · Vienna', 'Fondsprüfung (Fund Audit).': 'Fund audit.', 'IMMOFINANZ · Wien': 'IMMOFINANZ · Vienna',
+      'IT-Business-Analyse an der Schnittstelle zwischen Fachbereich und IT.': 'IT business analysis at the interface between business departments and IT.',
+      'Schindler Aufzüge und Fahrtreppen GmbH · Wien': 'Schindler Aufzüge und Fahrtreppen GmbH · Vienna', 'Kreditorenbuchhaltung.': 'Accounts payable.',
+      'Ausbildung': 'Education', 'Master Controlling & Business Intelligence': 'Master’s in Controlling & Business Intelligence',
+      'FH Wiener Neustadt · 2023 – 2025 · berufsbegleitend': 'FH Wiener Neustadt · 2023 – 2025 · part-time alongside work',
+      'Bachelor Business Consultancy International, International Accounting & Finance': 'Bachelor’s in Business Consultancy International, International Accounting & Finance',
+      'Team BCI Finance der FH Wiener Neustadt · Platz 14 in Europa, Platz 33 weltweit · dazu Bloomberg Market Concepts Zertifikat': 'BCI Finance team, FH Wiener Neustadt · 14th in Europe, 33rd worldwide · plus Bloomberg Market Concepts certificate',
+      'HTL Maschinenbau, Automatisierungstechnik': 'HTL Mechanical Engineering, Automation Technology',
+      'Was ich gebaut habe': 'What I’ve built', 'Arbeit aus dem Controlling der LTE-Group.': 'Work from the controlling team at LTE-Group.',
+      'Fallstudie · LTE-Group · Automatisierung': 'Case study · LTE-Group · Automation', 'Controlling-Automatisierung': 'Controlling automation',
+      'Ausgangslage': 'Starting point', '[Prozess]': '[process]', 'lief manuell, Aufwand vorher': 'ran manually, effort before', 'pro Monat.': 'per month.',
+      'Lösung': 'Solution', 'Power BI und Excel/VBA.': 'Power BI and Excel/VBA.', '[Vorgehen in einem Satz]': '[approach in one sentence]',
+      'Ergebnis': 'Result', '15 h weniger': '15 h less', 'manueller Aufwand pro Monat.': 'manual work per month.', '[Fehlerquote oder Durchlaufzeit]': '[error rate or lead time]',
+      'Dashboards für das Performance-Tracking entwickelt und eingeführt.': 'Built and rolled out dashboards for performance tracking.',
+      '[anonymisierter Screenshot]': '[anonymised screenshot]', 'Power BI · Aktualisierung:': 'Power BI · Refresh:', '[z. B. täglich]': '[e.g. daily]',
+      'Monatliches Reporting an die Geschäftsführung der LTE-Group.': 'Monthly reporting to the LTE-Group management board.', 'Turnus: monatlich': 'Frequency: monthly',
+      'Nebenprojekte (2)': 'Side projects (2)',
+      'Zweisprachige Website (DE/EN) für ein Webdesign-Studio, als einzelne HTML-Datei.': 'Bilingual website (DE/EN) for a web design studio, built as a single HTML file.',
+      'Persönliche Web-App mit Supabase-Accounts und Whoop/Apple-Health-Anbindung.': 'Personal web app with Supabase accounts and Whoop/Apple Health integration.',
+      'Du suchst Verstärkung für': 'Looking for someone in', 'Controlling oder BI?': 'controlling or BI?',
+      'Ich bin offen für Rollen im Raum Wien und Wiener Neustadt. Am schnellsten erreichst du mich per E-Mail.': 'I’m open to roles in the Vienna and Wiener Neustadt area. Email is the quickest way to reach me.',
+      'kontakt.vcf': 'contact.vcf', 'E-Mail': 'Email', 'Kopieren': 'Copy', 'Kopiert': 'Copied', 'Standort': 'Location', 'Neudörfl, Österreich': 'Neudörfl, Austria',
+      'Kontaktdaten speichern': 'Save contact', 'Stand: Dezember 2026': 'Last updated: December 2026',
+      // Kopf
+      'Alexander Stelzer, Financial Controller in der Bahnlogistik (LTE-Group): automatisiertes Controlling-Reporting mit Power BI und VBA. Offen für Controlling- und BI-Rollen im Raum Wien / Wiener Neustadt.': 'Alexander Stelzer, Financial Controller in rail logistics (LTE-Group): automated controlling reports with Power BI and VBA. Open to controlling and BI roles in the Vienna / Wiener Neustadt area.',
+      'Alexander Stelzer · Controlling-Automatisierung mit Power BI und VBA': 'Alexander Stelzer · Controlling automation with Power BI and VBA',
+      'Financial Controller in der Bahnlogistik (LTE-Group). Offen für Controlling- und BI-Rollen im Raum Wien / Wiener Neustadt.': 'Financial Controller in rail logistics (LTE-Group). Open to controlling and BI roles in the Vienna / Wiener Neustadt area.'
+    };
+    var MAIL_SUBJECT = { de: 'Anfrage über Website', en: 'Enquiry via your website' };
+    var lang = 'de';
+    var norm = function (t) { return t.replace(/\s+/g, ' ').trim(); };
+    var tr = function (de) { return (lang === 'en' && EN[norm(de)]) || de; };
+    var TEXT = [], ATTR = [];
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return n.parentElement.closest('script,style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    });
+    for (var n; (n = tw.nextNode());) if (EN[norm(n.nodeValue)]) TEXT.push([n, n.nodeValue]);
+    document.querySelectorAll('[aria-label],[alt],meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(function (el) {
+      ['aria-label', 'alt', 'content'].forEach(function (a) { var v = el.getAttribute(a); if (v && EN[norm(v)]) ATTR.push([el, a, v]); });
+    });
+    var mails = document.querySelectorAll('a[href^="mailto:"]');
+    var setLang = function (l) {
+      lang = l === 'en' ? 'en' : 'de';
+      document.documentElement.lang = lang;
+      TEXT.forEach(function (t) {
+        t[0].nodeValue = lang === 'en' ? t[1].replace(/^(\s*)[\s\S]*?(\s*)$/, function (_, a, b) { return a + EN[norm(t[1])] + b; }) : t[1];
+      });
+      ATTR.forEach(function (t) { t[0].setAttribute(t[1], tr(t[2])); });
+      mails.forEach(function (a) { a.href = 'mailto:alex.stelzer99@gmail.com?subject=' + encodeURIComponent(MAIL_SUBJECT[lang]); });
+      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+    };
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.dataset.lang); try { localStorage.setItem('as.lang', lang); } catch (e) {} });
+    });
+
     var vcf = [
       'BEGIN:VCARD',
       'VERSION:3.0',
@@ -463,10 +562,17 @@
     document.getElementById('vcard').href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard;charset=utf-8' }));
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    /* Startsprache: ?lang=en im Link vor gespeicherter Wahl vor Deutsch */
+    var saved = null;
+    try { saved = localStorage.getItem('as.lang'); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    setLang(q || saved || 'de');
+
     var btn = document.getElementById('copyMail');
     btn.addEventListener('click', function () {
       var addr = document.getElementById('mail').textContent;
-      var done = function () { btn.textContent = 'Kopiert'; setTimeout(function () { btn.textContent = 'Kopieren'; }, 1600); };
+      var done = function () { btn.textContent = tr('Kopiert'); setTimeout(function () { btn.textContent = tr('Kopieren'); }, 1600); };
       var fallback = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
       if (navigator.clipboard) navigator.clipboard.writeText(addr).then(done, fallback); else fallback();
     });
