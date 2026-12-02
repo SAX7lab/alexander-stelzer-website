@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Stelzer – Financial Controlling &amp; Business Intelligence</title>
+<meta name="description" content="Alexander Stelzer, Financial Controller mit Technik-Hintergrund: automatisiertes BI-Reporting, Dashboards und Finanzanalysen für Finance-Teams.">
+<meta name="theme-color" content="#090D0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090D0B;
+    --bg-raised: #0E1411;
+    --bg-deep: #060908;
+    --line: #1E2822;
+    --text: #F2EFE6;
+    --muted: #A3A699;
+    --amber: #B4C47C;
+    --beige: #E7D7B4;
+    --amber-ink: #0B100D;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --wrap: 1180px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--display);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+  .label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .todo {
+    font-family: var(--mono);
+    font-size: .8em;
+    color: var(--beige);
+    background: rgba(231,215,180,.08);
+    border: 1px dashed rgba(231,215,180,.45);
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(9,13,11,.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { font-weight: 600; text-decoration: none; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(180,196,124,.2); }
+  nav.links { display: none; gap: 28px; font-size: 14px; }
+  nav.links a { text-decoration: none; color: var(--muted); transition: color .2s; }
+  nav.links a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--display); font-weight: 600; font-size: 15px;
+    text-decoration: none; border-radius: 6px; padding: 12px 20px;
+    border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .2s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-amber { background: var(--amber); color: var(--amber-ink); }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--muted); }
+  .btn-sm { padding: 8px 14px; font-size: 14px; }
+
+  /* Hero */
+  .hero { padding: 48px 0 64px; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: flex; flex-direction: column; gap: 40px; }
+  .hero h1 {
+    font-size: clamp(44px, 9vw, 96px);
+    line-height: .95; letter-spacing: -.035em; font-weight: 700;
+    margin: 18px 0 22px;
+  }
+  .hero h1 span { color: var(--muted); font-weight: 400; display: block; }
+  .positioning { font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; max-width: 34ch; }
+  .positioning strong { color: var(--beige); font-weight: 600; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero-meta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: 8px; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+
+  .photo-card {
+    position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    background: #E6E6E4;
+  }
+  .photo-card img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 50% 8%; }
+  .photo-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--bg-deep); border-top: 1px solid var(--line);
+    padding: 12px 16px; font-family: var(--mono); font-size: 12px; color: var(--muted);
+  }
+  .photo-bar b { color: var(--text); font-weight: 500; }
+
+  /* KPI strip */
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); border-bottom: 1px solid var(--line); }
+  .kpi { padding: 28px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kpi:nth-child(2n) { border-right: 0; }
+  .kpi-value { font-family: var(--mono); font-size: clamp(30px, 4vw, 44px); font-weight: 500; color: var(--amber); line-height: 1; }
+  .kpi-label { margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.45; }
+
+  /* Sections */
+  section.block { padding: 80px 0; border-bottom: 1px solid var(--line); }
+  .section-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 44px; }
+  .section-head h2 { font-size: clamp(32px, 4.5vw, 50px); line-height: 1.05; letter-spacing: -.025em; font-weight: 600; max-width: 22ch; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 60ch; }
+
+  /* About */
+  .about-grid { display: flex; flex-direction: column; gap: 40px; }
+  .about-text p + p { margin-top: 18px; }
+  .about-text p { max-width: 62ch; }
+  .traits { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .trait { background: var(--bg-raised); padding: 22px 22px; display: flex; gap: 18px; }
+  .trait-num { font-family: var(--mono); color: var(--amber); font-size: 13px; padding-top: 3px; }
+  .trait h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .trait p { color: var(--muted); font-size: 15px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; list-style: none; }
+  .tools li { font-family: var(--mono); font-size: 13px; border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; color: var(--text); }
+
+  /* Experience */
+  .timeline { list-style: none; border-top: 1px solid var(--line); }
+  .job { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .job-period { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .job h3 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+  .job-company { color: var(--amber); font-size: 15px; }
+  .job p { color: var(--muted); max-width: 60ch; margin-top: 4px; }
+  .edu { margin-top: 56px; display: grid; gap: 16px; }
+  .edu h3.sub { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  .edu-list { list-style: none; display: grid; gap: 12px; }
+  .edu-item { border-left: 2px solid var(--amber); padding: 2px 0 2px 16px; }
+  .edu-item b { display: block; font-weight: 600; }
+  .edu-item span { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  /* Projects */
+  .projects { display: grid; gap: 16px; list-style: none; }
+  .project {
+    background: var(--bg-raised); border: 1px solid var(--line); border-radius: 10px;
+    padding: 26px; display: flex; flex-direction: column; gap: 12px; text-decoration: none;
+    transition: border-color .2s;
+  }
+  a.project:hover { border-color: var(--amber); }
+  .project-tag { font-family: var(--mono); font-size: 12px; color: var(--amber); letter-spacing: .08em; text-transform: uppercase; }
+  .project h3 { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+  .project p { color: var(--muted); font-size: 15px; }
+  .project-foot { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--text); }
+
+  /* Contact */
+  .contact { padding: 88px 0 40px; background: var(--bg-deep); }
+  .contact-grid { display: flex; flex-direction: column; gap: 40px; }
+  .contact h2 { font-size: clamp(40px, 7vw, 80px); line-height: .98; letter-spacing: -.035em; font-weight: 700; margin: 16px 0 20px; }
+  .contact h2 em { font-style: normal; color: var(--beige); }
+  .card {
+    background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  .card-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .rows { list-style: none; }
+  .row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: baseline; padding: 15px 20px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row dt, .row .k { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .row a { text-decoration: none; word-break: break-word; }
+  .row a:hover { color: var(--amber); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 20px; border-top: 1px solid var(--line); background: var(--bg); }
+  .card-actions .btn { flex: 1 1 200px; justify-content: center; }
+  footer.foot { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  @media (min-width: 640px) {
+    .projects { grid-template-columns: repeat(2, 1fr); }
+    .job { grid-template-columns: 170px 1fr; gap: 24px; }
+    .row { grid-template-columns: 120px 1fr; }
+  }
+  @media (min-width: 900px) {
+    nav.links { display: flex; }
+    .hero { padding: 72px 0 88px; }
+    .hero-grid { flex-direction: row; align-items: center; gap: 64px; }
+    .hero-copy { flex: 1.25; }
+    .hero-photo { flex: 1; max-width: 440px; }
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .kpi { border-bottom: 0; }
+    .kpi:nth-child(2n) { border-right: 1px solid var(--line); }
+    .kpi:last-child { border-right: 0; }
+    .about-grid, .contact-grid { flex-direction: row; gap: 64px; }
+    .about-text, .contact-copy { flex: 1.1; }
+    .about-side, .contact-card { flex: 1; }
+    .projects { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .project { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Alexander Stelzer</a>
+    <nav class="links" aria-label="Hauptnavigation">
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#erfahrung">Erfahrung</a>
+      <a href="#projekte">Projekte</a>
+    </nav>
+    <a class="btn btn-amber btn-sm" href="#kontakt">Kontaktdaten</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="label">Financial Controlling &amp; Business Intelligence</p>
+        <h1 id="hero-title">Alexander<span>Stelzer</span></h1>
+        <p class="positioning">Controller mit Ingenieurs-Background, der verstreute Finanzdaten in <strong>automatisiertes BI-Reporting</strong> verwandelt – damit dein Finance-Team schneller und sicherer entscheidet.</p>
+        <div class="hero-actions">
+          <a class="btn btn-amber" href="#kontakt">Kontaktdaten ansehen <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="./alexander-stelzer-cv.pdf" download>Lebenslauf (PDF)</a>
+        </div>
+        <div class="hero-meta">
+          <span class="status">Financial Controller · LTE-Group</span>
+          <span>Neudörfl · Raum Wiener Neustadt, AT</span>
+          <span>Deutsch · Englisch</span>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <div class="photo-card">
+          <img src="./img/alexander-stelzer.jpg" alt="Porträt von Alexander Stelzer im weißen Hemd vor hellgrauem Studiohintergrund" width="2362" height="2184">
+          <figcaption class="photo-bar"><b>A. Stelzer</b><span>Controlling · BI · Automatisierung</span></figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-label="Kennzahlen">
+    <dl class="wrap kpis">
+      <div class="kpi"><dd class="kpi-value">15 h</dd><dt class="kpi-label">weniger manueller Aufwand pro Monat durch automatisierte Controlling-Prozesse</dt></div>
+      <div class="kpi"><dd class="kpi-value">5+</dd><dt class="kpi-label">Jahre Berufserfahrung in Controlling, Audit, Buchhaltung &amp; IT-Analyse</dt></div>
+      <div class="kpi"><dd class="kpi-value">4</dd><dt class="kpi-label">Unternehmen: LTE-Group, BDO Austria, IMMOFINANZ, Schindler</dt></div>
+      <div class="kpi"><dd class="kpi-value">MA</dd><dt class="kpi-label">Master Controlling &amp; Business Intelligence, FH Wiener Neustadt</dt></div>
+    </dl>
+  </section>
+
+  <section class="block" id="ueber-mich" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">01 — Über mich</p>
+        <h2 id="about-title">Reporting ist für mich ein System, das man baut.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Hi, ich bin Alex. Ich arbeite als Financial Controller bei der LTE Logistik- und Transport GmbH, einem europäischen Bahnlogistik-Unternehmen. Dort entwickle ich BI-Dashboards, automatisiere Controlling-Prozesse und erstelle das Reporting für die Geschäftsführung.</p>
+          <p>Mein Weg ist bewusst breit: HTL Maschinenbau mit Schwerpunkt Automatisierungstechnik, dann Business Consultancy International mit Fokus International Accounting &amp; Finance und zuletzt der Master in Controlling &amp; Business Intelligence an der FH Wiener Neustadt – berufsbegleitend.</p>
+          <p>Wenn du für dein Finance-Team jemanden suchst, der Zahlen nicht nur aufbereitet, sondern die Prozesse dahinter verbessert: Lass uns reden. Und ja – gute Laune und Höflichkeit sind bei mir an 360 Tagen im Jahr Standard.</p>
+          <ul class="tools" aria-label="Tools">
+            <li>Power BI</li><li>Excel / VBA</li><li>Tableau</li><li>SAP Analytics Cloud (Grundlagen)</li><li>MS Access</li><li>SAP / BMD (Grundlagen)</li><li>MS Office</li>
+          </ul>
+        </div>
+        <div class="about-side">
+          <div class="traits">
+            <div class="trait"><span class="trait-num">01</span><div><h3>Ingenieursdenken im Finance</h3><p>Automatisierung statt Copy-Paste – Technik-Ausbildung trifft Controlling-Know-how.</p></div></div>
+            <div class="trait"><span class="trait-num">02</span><div><h3>Beide Seiten der Zahlen</h3><p>Von der Kreditorenbuchhaltung über die Fondsprüfung bis zum Controlling – ich weiß, wie Zahlen entstehen, geprüft und genutzt werden.</p></div></div>
+            <div class="trait"><span class="trait-num">03</span><div><h3>Brücke zwischen Teams</h3><p>Erfahrung an der Schnittstelle von Finance, Operations und IT – auf Deutsch und Englisch.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="erfahrung" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">02 — Erfahrung</p>
+        <h2 id="exp-title">Stationen</h2>
+      </div>
+      <ol class="timeline">
+        <li class="job">
+          <span class="job-period">06/2023 – heute</span>
+          <div>
+            <h3>Financial Controller</h3>
+            <span class="job-company">LTE Logistik- und Transport GmbH</span>
+            <p>BI-Dashboards für Echtzeit-Performance-Tracking entwickelt, Controlling-Prozesse automatisiert (−15 h manueller Aufwand pro Monat) und verantwortlich für das Reporting an die Geschäftsführung. Seit 07/2025 in Vollzeit.</p>
+          </div>
+        </li>
+        <li class="job">
+          <span class="job-period">10/2022 – 06/2023</span>
+          <div>
+            <h3>Junior Associate Audit &amp; Tax</h3>
+            <span class="job-company">BDO Austria · Wien</span>
+            <p>Fondsprüfung (Fund Audit).</p>
+          </div>
+        </li>
+        <li class="job">
+          <span class="job-period">06/2022 – 07/2022</span>
+          <div>
+            <h3>IT Business Analyst</h3>
+            <span class="job-company">IMMOFINANZ · Wien</span>
+            <p>IT-Business-Analyse an der Schnittstelle zwischen Fachbereich und IT.</p>
+          </div>
+        </li>
+        <li class="job">
+          <span class="job-period">09/2021 – 06/2022</span>
+          <div>
+            <h3>Accounts Payable Accountant</h3>
+            <span class="job-company">Schindler Aufzüge und Fahrtreppen GmbH · Wien</span>
+            <p>Kreditorenbuchhaltung.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="edu">
+        <h3 class="sub">Ausbildung</h3>
+        <ul class="edu-list">
+          <li class="edu-item"><b>Master Controlling &amp; Business Intelligence</b><span>FH Wiener Neustadt · 2023 – 2025 · berufsbegleitend</span></li>
+          <li class="edu-item"><b>Bachelor Business Consultancy International – International Accounting &amp; Finance</b><span>FH Wiener Neustadt · 2020 – 2023</span></li>
+          <li class="edu-item"><b>HTL Maschinenbau – Automatisierungstechnik</b><span>HTL Wiener Neustadt · 2014 – 2019</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projekte" aria-labelledby="proj-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">03 — Ausgewählte Projekte</p>
+        <h2 id="proj-title">Was ich gebaut habe</h2>
+        <p class="lead">Eine Auswahl aus Job, Studium und Freizeit.</p>
+      </div>
+      <ul class="projects">
+        <li class="project">
+          <span class="project-tag">LTE-Group · BI</span>
+          <h3>Echtzeit-BI-Dashboards</h3>
+          <p>Neue Dashboards für Performance-Tracking entwickelt und eingeführt.</p>
+          <span class="project-foot">Tool: Power BI</span>
+        </li>
+        <li class="project">
+          <span class="project-tag">LTE-Group · Automatisierung</span>
+          <h3>Controlling-Automatisierung</h3>
+          <p>Zentrale Controlling-Prozesse automatisiert – höhere Datenqualität, weniger Handarbeit.</p>
+          <span class="project-foot">−15 h / Monat</span>
+        </li>
+        <li class="project">
+          <span class="project-tag">LTE-Group · Reporting</span>
+          <h3>Management-Reporting</h3>
+          <p>Monatliches Reporting für die Geschäftsführung – verdichtete Kennzahlen als Grundlage für Entscheidungen.</p>
+          <span class="project-foot">Turnus: monatlich</span>
+        </li>
+        <li class="project">
+          <span class="project-tag">FH Wiener Neustadt</span>
+          <h3>Bloomberg Global Trading Challenge</h3>
+          <p>Teil des BCI-Finance-Teams bei der simulierten, weltweiten Investment-Challenge 2022. Dazu: Bloomberg Market Concepts Zertifikat.</p>
+          <span class="project-foot">Platz 14 in Europa · Platz 33 weltweit</span>
+        </li>
+        <li>
+          <a class="project" href="https://github.com/SAX7lab/zeus-lab" target="_blank" rel="noopener noreferrer">
+            <span class="project-tag">GitHub · SAX7lab</span>
+            <h3>ZEUS lab</h3>
+            <p>Zweisprachige (DE/EN) Website für ein Webdesign-Studio aus Wiener Neustadt – als einzelne HTML-Datei.</p>
+            <span class="project-foot">Repo ansehen ↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://github.com/SAX7lab/Zeus-Protocol" target="_blank" rel="noopener noreferrer">
+            <span class="project-tag">GitHub · SAX7lab / SAX7Sunny</span>
+            <h3>Zeus Protocol</h3>
+            <p>Persönliche Wellness-App mit Routinen, Kalender und Biomarker-Tracking, Supabase-Accounts und Whoop/Apple-Health-Anbindung.</p>
+            <span class="project-foot">Repo ansehen ↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="kontakt" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <p class="label">04 — Kontaktdaten</p>
+        <h2 id="contact-title">Lass uns über <em>deine Zahlen</em> sprechen.</h2>
+        <p class="lead">Ob Controlling-Rolle, BI-Projekt oder ein erstes Kennenlernen: Schreib mir eine E-Mail, speichere meine Kontaktdaten direkt in dein Adressbuch oder melde dich auf LinkedIn.</p>
+      </div>
+      <div class="contact-card">
+        <div class="card">
+          <div class="card-head"><span>kontakt.vcf</span><span>Alexander Stelzer</span></div>
+          <dl class="rows">
+            <div class="row"><dt>E-Mail</dt><dd><a href="mailto:alex.stelzer99@gmail.com">alex.stelzer99@gmail.com</a></dd></div>
+            <div class="row"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alexander-stelzer-3b62881a0" target="_blank" rel="noopener noreferrer">in/alexander-stelzer ↗</a></dd></div>
+            <div class="row"><dt>GitHub</dt><dd><a href="https://github.com/SAX7lab" target="_blank" rel="noopener noreferrer">SAX7lab ↗</a> · <a href="https://github.com/SAX7Sunny" target="_blank" rel="noopener noreferrer">SAX7Sunny ↗</a></dd></div>
+            <div class="row"><dt>Standort</dt><dd>Neudörfl, Österreich</dd></div>
+          </dl>
+          <div class="card-actions">
+            <a class="btn btn-amber" href="mailto:alex.stelzer99@gmail.com">E-Mail schreiben</a>
+            <a class="btn btn-ghost" id="vcard" href="#" download="Alexander-Stelzer.vcf">Kontaktdaten speichern</a>
+            <a class="btn btn-ghost" href="./alexander-stelzer-cv.pdf" download>Lebenslauf (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>© <span id="year">2026</span> Alexander Stelzer</span>
+      <span>Financial Controlling · Business Intelligence · Automatisierung</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var vcf = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Stelzer;Alexander;;;',
+      'FN:Alexander Stelzer',
+      'TITLE:Financial Controller',
+      'EMAIL;TYPE=INTERNET:alex.stelzer99@gmail.com',
+      'ORG:LTE Logistik- und Transport GmbH',
+      'ADR;TYPE=HOME:;;;Neudörfl;;;Österreich',
+      'URL:https://www.linkedin.com/in/alexander-stelzer-3b62881a0',
+      'URL:https://github.com/SAX7lab',
+      'END:VCARD'
+    ].join('\r\n');
+    var link = document.getElementById('vcard');
+    link.href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard;charset=utf-8' }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
