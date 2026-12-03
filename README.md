@@ -14,13 +14,16 @@ favicon.svg                AS-Monogramm
 fonts/                     Space Grotesk, IBM Plex Mono (selbst gehostet, SIL OFL 1.1)
 img/alexander-stelzer.jpg  Porträt (1100 px)
 img/og-image.jpg           Vorschaubild für Link-Shares (1200 × 630)
-alexander-stelzer-cv.pdf   Lebenslauf
+cv.html                    Lebenslauf-Quelle (bearbeitbar, A4-Layout)
+alexander-stelzer-cv.pdf   Lebenslauf als PDF, aus cv.html erzeugt
+img/cv-portrait.jpg        Porträt-Ausschnitt für den Lebenslauf
 ```
 
-Kein Build-Schritt nötig: Jeder Push auf `main` geht über GitHub Pages live.
+Jeder Push auf `main` geht über GitHub Pages live. Nach Änderungen an `cv.html` das PDF neu erzeugen
+(lokal mit headless Chrome, siehe `build.py`), damit Website und Lebenslauf übereinstimmen.
 
 ## Offene Punkte
 
-- [ ] Lebenslauf inhaltlich aktualisieren (15 h → ~6 h, Master abgeschlossen, „Tableu", „What You Bring", Gamma-Badge)
+- [x] Lebenslauf neu als cv.html aufgebaut und korrigiert (Dezember 2026)
 
 © Alexander Stelzer. Alle Rechte vorbehalten.
