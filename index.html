@@ -136,7 +136,10 @@
   }
   .positioning { font-size: clamp(17px, 1.7vw, 20px); line-height: 1.5; max-width: 44ch; color: var(--muted); }
   .positioning strong { color: var(--beige); font-weight: 600; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+  .text-link { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); }
+  .text-link:hover { color: var(--text); text-decoration-color: var(--muted); }
+  .side-note { padding: 0 20px 14px; color: var(--muted); font-size: 14px; }
   .hero-meta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .status { display: inline-flex; align-items: center; gap: 8px; }
   .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
@@ -207,7 +210,7 @@
   .project p { color: var(--muted); font-size: 15px; }
   .project-foot { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--text); }
   .case { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; }
-  .case div { background: var(--bg); padding: 14px 16px; display: grid; gap: 4px; }
+  .case div { background: var(--bg); padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
   .case dt { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .case dd { font-size: 15px; color: var(--text); }
   .case dd strong { color: var(--amber); font-weight: 600; }
@@ -237,12 +240,14 @@
   .row:last-child { border-bottom: 0; }
   .row dt { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
   .row dd { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-  .row a { text-decoration: none; word-break: break-word; }
+  .row a { text-decoration: none; overflow-wrap: break-word; }
   .row a:hover { color: var(--amber); }
   .copy { font-family: var(--mono); font-size: 12px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; cursor: pointer; }
   .copy:hover { color: var(--text); border-color: var(--muted); }
   .card-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 20px; border-top: 1px solid var(--line); background: var(--bg); }
+  .card-actions { align-items: center; gap: 14px 20px; }
   .card-actions .btn { flex: 1 1 200px; }
+  .card-actions .text-link { flex: 0 0 auto; }
   .giant { font-family: var(--display); font-size: min(10.8vw, 140px); font-weight: 700; letter-spacing: -.03em; line-height: .8; text-align: center; white-space: nowrap; margin: 36px 0 calc(-40px - .12em);
     background: linear-gradient(180deg, rgba(242,239,230,.13), rgba(242,239,230,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; pointer-events: none; }
   .foot a { color: inherit; text-underline-offset: 3px; }
@@ -308,10 +313,10 @@
         <p class="label status">Controlling · BI · Automatisierung · Raum Wien / Wiener Neustadt</p>
         <p class="hero-name"><b>Alexander Stelzer, MA</b></p>
         <h1 id="hero-title">Financial Controller in der Bahnlogistik.</h1>
-        <p class="positioning">Ich automatisiere Controlling-Reporting mit Excel/VBA und baue Dashboards in Power BI, aktuell bei der <strong>LTE Logistik- und Transport GmbH (LTE-Group)</strong>. Zuletzt: rund 6 h manuellen Aufwand pro Monat im Controlling eingespart.</p>
+        <p class="positioning">Ich automatisiere Controlling-Reporting mit Excel/VBA und baue Dashboards in Power BI, aktuell bei der <strong>LTE Logistik- und Transport GmbH (LTE-Group)</strong>. Zuletzt: das Reporting für 11 Länder automatisiert, mit rund 6 h weniger manuellem Aufwand pro Monat und ohne Kopierfehler.</p>
         <div class="hero-actions">
           <a class="btn btn-amber" href="mailto:kontakt@alexanderstelzer.at?subject=Anfrage%20%C3%BCber%20Website">E-Mail schreiben <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="alexander-stelzer-cv.pdf?v=b9c54ece" target="_blank" rel="noopener">Lebenslauf (PDF, Englisch)</a>
+          <a class="text-link" href="alexander-stelzer-cv.pdf?v=6b1c2c01" target="_blank" rel="noopener">Lebenslauf (PDF, Englisch)</a>
         </div>
         <div class="hero-meta">
           <span>Neudörfl · Raum Wiener Neustadt, AT</span>
@@ -345,8 +350,9 @@
         <div class="about-text">
           <p>Ich bin Alex und arbeite als Financial Controller bei der LTE-Group, einem europäischen Bahnlogistik-Unternehmen. Dort baue ich die BI-Dashboards, automatisiere Controlling-Prozesse und erstelle das monatliche Reporting für die Geschäftsführung.</p>
           <p>Angefangen habe ich an der HTL Wiener Neustadt mit Maschinenbau und Schwerpunkt Automatisierungstechnik. Danach kamen der Bachelor Business Consultancy International (International Accounting &amp; Finance) und berufsbegleitend der Master in Controlling &amp; Business Intelligence an der FH Wiener Neustadt.</p>
-          <p>Vor dem Controlling war ich in der Kreditorenbuchhaltung bei Schindler und in der Fondsprüfung bei BDO. Ich kenne Zahlen also aus drei Blickwinkeln: wie sie gebucht, wie sie geprüft und wie sie ausgewertet werden.</p>
-          <p>Ausgleich finde ich im Sport. Ich trainiere fünf bis sechs Tage pro Woche, und das ist ein großer Teil meines Lebens: Laufen, Kraft- und Hyrox-Training, Tennis, Radfahren und im Winter regelmäßig Eisbaden.</p>
+          <p>Vor dem Controlling war ich in der Kreditorenbuchhaltung bei Schindler und in der Fondsprüfung bei BDO. Dadurch kenne ich Zahlen aus drei Perspektiven: Buchung, Prüfung und Auswertung.</p>
+          <p>Außerdem arbeite ich viel mit KI: Privat entwickle ich damit Websites und Apps, zwei davon findest du unter Projekte.</p>
+          <p>Ausgleich finde ich im Sport: fünf bis sechs Trainingstage pro Woche.</p>
         </div>
         <div class="about-side">
           <div class="side-box">
@@ -440,15 +446,15 @@
           <span class="project-tag">Fallstudie · LTE-Group · Automatisierung</span>
           <h3>Controlling-Automatisierung</h3>
           <dl class="case">
-            <div><dt>Ausgangslage</dt><dd>Drei Reportings (Monatsreporting mit Ist-Zahlen, Forecast zu Monatsbeginn, Quartalsreporting für die Quartalsbilanzen) basieren auf Excel-Zulieferungen aus 11 Ländern. Bisher wurden alle Daten manuell in die Reports kopiert, rund 2–3 h pro Report.</dd></div>
-            <div><dt>Lösung</dt><dd>Excel-Datenverbindungen und VBA-Makros übernehmen die Länderdaten automatisch in die Reports.</dd></div>
-            <div><dt>Ergebnis</dt><dd><strong>Rund 6 h weniger</strong> manueller Aufwand pro Monat, weniger Fehler durch Copy-Paste.</dd></div>
+            <div><dt>Ausgangslage</dt><dd>Drei Reportings (Monatsreporting mit Ist-Zahlen, Forecast zu Monatsbeginn, Quartalsreporting für die Quartalsbilanzen) basieren auf Excel-Zulieferungen aus 11 Ländern. Die Daten kommen an einem fixen Tag, das Reporting muss am nächsten Tag fertig sein. Bisher wurde alles manuell kopiert: rund 2–3 h pro Report, fehleranfällig und abhängig davon, wer weiß, was wohin gehört.</dd></div>
+            <div><dt>Lösung</dt><dd>Excel-Datenverbindungen und VBA-Makros übernehmen die Länderdaten automatisch in die Reports, immer nach demselben festen Ablauf.</dd></div>
+            <div><dt>Ergebnis</dt><dd><strong>Rund 6 h weniger</strong> manueller Aufwand pro Monat, keine Kopierfehler mehr und keine Abhängigkeit von einzelnen Personen. Die gewonnene Zeit fließt in zusätzliche Analysen und Kommentierungen für die Muttergesellschaft, die der Geschäftsführung vorgelegt werden.</dd></div>
           </dl>
         </li>
         <li class="project">
           <span class="project-tag">LTE-Group · BI</span>
           <h3>BI-Dashboards</h3>
-          <p>Dashboards für das Performance-Tracking entwickelt und eingeführt.</p>
+          <p>Dashboards vor allem für Operations entwickelt und eingeführt, genutzt von Kolleginnen und Kollegen in mehreren der 11 Länder.</p>
           <span class="project-foot">Power BI · Aktualisierung: täglich, automatisch</span>
         </li>
         <li class="project">
@@ -460,8 +466,9 @@
       </ul>
       <details class="side">
         <summary>Nebenprojekte (2)</summary>
+        <p class="side-note">Eigene Projekte, privat und mit KI-Unterstützung entwickelt.</p>
         <ul class="side-list">
-          <li><a href="https://github.com/SAX7lab/zeus-lab" target="_blank" rel="noopener noreferrer"><b>ZEUS lab ↗</b><span>Zweisprachige Website (DE/EN) für ein Webdesign-Studio, als einzelne HTML-Datei.</span></a></li>
+          <li><a href="https://github.com/SAX7lab/zeus-lab" target="_blank" rel="noopener noreferrer"><b>ZEUS lab ↗</b><span>Zweisprachige Website (DE/EN) für ein Webdesign-Studio-Konzept, aus Interesse gebaut. Kein aktives Angebot.</span></a></li>
           <li><a href="https://github.com/SAX7lab/Zeus-Protocol" target="_blank" rel="noopener noreferrer"><b>Zeus Protocol ↗</b><span>Persönliche Web-App mit Supabase-Accounts und Whoop/Apple-Health-Anbindung.</span></a></li>
         </ul>
       </details>
@@ -474,20 +481,20 @@
     <div class="contact-grid">
       <div class="contact-copy">
         <p class="label">Kontakt</p>
-        <h2 id="contact-title">Lust auf einen Austausch zu <em>Controlling oder BI?</em></h2>
-        <p class="lead">Ob fachlicher Austausch oder eine spannende neue Perspektive: Ich freue mich über deine Nachricht. Am schnellsten erreichst du mich per E-Mail.</p>
+        <h2 id="contact-title">Fragen zu <em>Controlling-Automatisierung, Power BI oder KI?</em> Schreib mir.</h2>
+        <p class="lead">Ich tausche mich gern über Controlling-Automatisierung, Power BI, Konzernreporting und den Einsatz von KI aus, oder über eine spannende neue Perspektive. Am schnellsten erreichst du mich per E-Mail.</p>
       </div>
       <div class="contact-card">
         <div class="card">
           <div class="card-head"><span>kontakt.vcf</span><span>Alexander Stelzer</span></div>
           <dl class="rows">
-            <div class="row"><dt>E-Mail</dt><dd><a href="mailto:kontakt@alexanderstelzer.at?subject=Anfrage%20%C3%BCber%20Website" id="mail">kontakt@alexanderstelzer.at</a><button class="copy" type="button" id="copyMail">Kopieren</button></dd></div>
+            <div class="row"><dt>E-Mail</dt><dd><a href="mailto:kontakt@alexanderstelzer.at?subject=Anfrage%20%C3%BCber%20Website" id="mail">kontakt@<wbr>alexanderstelzer.at</a><button class="copy" type="button" id="copyMail">Kopieren</button></dd></div>
             <div class="row"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/alexander-stelzer-3b62881a0" target="_blank" rel="noopener noreferrer">in/alexander-stelzer ↗</a></dd></div>
             <div class="row"><dt>Standort</dt><dd>Neudörfl, Österreich</dd></div>
           </dl>
           <div class="card-actions">
             <a class="btn btn-amber" href="mailto:kontakt@alexanderstelzer.at?subject=Anfrage%20%C3%BCber%20Website">E-Mail schreiben</a>
-            <a class="btn btn-ghost" id="vcard" href="#" download="Alexander-Stelzer.vcf">Kontaktdaten speichern</a>
+            <a class="text-link" id="vcard" href="#" download="Alexander-Stelzer.vcf">Kontaktdaten speichern (.vcf)</a>
           </div>
         </div>
       </div>
@@ -521,7 +528,7 @@
       'Controlling · BI · Automatisierung · Raum Wien / Wiener Neustadt': 'Controlling · BI · Automation · Vienna / Wiener Neustadt area',
       'Financial Controller in der Bahnlogistik.': 'Financial Controller in rail logistics.',
       'Ich automatisiere Controlling-Reporting mit Excel/VBA und baue Dashboards in Power BI, aktuell bei der': 'I automate controlling reports with Excel/VBA and build dashboards in Power BI, currently at',
-      '. Zuletzt: rund 6 h manuellen Aufwand pro Monat im Controlling eingespart.': '. Most recently: saved around 6 hours of manual controlling work per month.',
+      '. Zuletzt: das Reporting für 11 Länder automatisiert, mit rund 6 h weniger manuellem Aufwand pro Monat und ohne Kopierfehler.': '. Most recently: automated the reporting for 11 countries, with around 6 hours less manual work per month and no copy errors.',
       'E-Mail schreiben': 'Send an email', 'Lebenslauf (PDF, Englisch)': 'CV (PDF)',
       'Neudörfl · Raum Wiener Neustadt, AT': 'Neudörfl · Wiener Neustadt area, Austria', 'Deutsch · Englisch': 'German · English',
       'Porträt von Alexander Stelzer im weißen Hemd vor hellgrauem Studiohintergrund': 'Portrait of Alexander Stelzer in a white shirt against a light grey studio background',
@@ -533,7 +540,7 @@
       'Vom Maschinenbau ins Controlling.': 'From mechanical engineering to controlling.',
       'Ich bin Alex und arbeite als Financial Controller bei der LTE-Group, einem europäischen Bahnlogistik-Unternehmen. Dort baue ich die BI-Dashboards, automatisiere Controlling-Prozesse und erstelle das monatliche Reporting für die Geschäftsführung.': 'I’m Alex, a Financial Controller at LTE-Group, a European rail logistics company. I build the BI dashboards there, automate controlling processes and prepare the monthly reporting for the management board.',
       'Angefangen habe ich an der HTL Wiener Neustadt mit Maschinenbau und Schwerpunkt Automatisierungstechnik. Danach kamen der Bachelor Business Consultancy International (International Accounting & Finance) und berufsbegleitend der Master in Controlling & Business Intelligence an der FH Wiener Neustadt.': 'I started in mechanical engineering with a focus on automation technology at HTL Wiener Neustadt, a technical college. Then came a bachelor’s in Business Consultancy International (International Accounting & Finance) and, alongside work, a master’s in Controlling & Business Intelligence at FH Wiener Neustadt, a university of applied sciences.',
-      'Vor dem Controlling war ich in der Kreditorenbuchhaltung bei Schindler und in der Fondsprüfung bei BDO. Ich kenne Zahlen also aus drei Blickwinkeln: wie sie gebucht, wie sie geprüft und wie sie ausgewertet werden.': 'Before controlling, I worked in accounts payable at Schindler and in fund audit at BDO. So I know figures from three angles: how they are booked, how they are audited and how they are analysed.',
+      'Vor dem Controlling war ich in der Kreditorenbuchhaltung bei Schindler und in der Fondsprüfung bei BDO. Dadurch kenne ich Zahlen aus drei Perspektiven: Buchung, Prüfung und Auswertung.': 'Before controlling, I worked in accounts payable at Schindler and in fund audit at BDO. That gives me three perspectives on figures: booking, auditing and analysis.',
       'SAP Analytics Cloud (Grundlagen)': 'SAP Analytics Cloud (basics)', 'SAP / BMD (Grundlagen)': 'SAP / BMD (basics)', 'Sprachen': 'Languages',
       'Stationen': 'Career', '06/2023 – heute': '06/2023 – present', 'LTE-Group · Bahnlogistik': 'LTE-Group · Rail logistics',
       'BI-Dashboards für das Performance-Tracking entwickelt, Controlling-Prozesse automatisiert, verantwortlich für das Reporting an die Geschäftsführung. Bis 06/2025 in Teilzeit neben dem Master, seit 07/2025 in Vollzeit.': 'Built BI dashboards for performance tracking, automated controlling processes, responsible for reporting to the management board. Part-time alongside my master’s until 06/2025, full-time since 07/2025.',
@@ -547,20 +554,21 @@
       'HTL Maschinenbau, Automatisierungstechnik': 'HTL Mechanical Engineering, Automation Technology',
       'Was ich gebaut habe': 'What I’ve built', 'Arbeit aus dem Controlling der LTE-Group.': 'Work from the controlling team at LTE-Group.',
       'Fallstudie · LTE-Group · Automatisierung': 'Case study · LTE-Group · Automation', 'Controlling-Automatisierung': 'Controlling automation', 'BI-Dashboards': 'BI dashboards', 'Management-Reporting': 'Management reporting',
-      'Ausgangslage': 'Starting point', 'Drei Reportings (Monatsreporting mit Ist-Zahlen, Forecast zu Monatsbeginn, Quartalsreporting für die Quartalsbilanzen) basieren auf Excel-Zulieferungen aus 11 Ländern. Bisher wurden alle Daten manuell in die Reports kopiert, rund 2–3 h pro Report.': 'Three reporting cycles (monthly actuals, a forecast at the start of each month, and quarterly reporting for the quarterly balance sheets) rely on Excel files from 11 countries. All data used to be copied into the reports by hand, roughly 2–3 hours per report.',
-      'Lösung': 'Solution', 'Excel-Datenverbindungen und VBA-Makros übernehmen die Länderdaten automatisch in die Reports.': 'Excel data connections and VBA macros now pull the country data into the reports automatically.',
-      'Ergebnis': 'Result', 'Rund 6 h weniger': 'Around 6 h less', 'manueller Aufwand pro Monat, weniger Fehler durch Copy-Paste.': 'manual work per month, and fewer copy-paste errors.',
-      'Dashboards für das Performance-Tracking entwickelt und eingeführt.': 'Built and rolled out dashboards for performance tracking.',
+      'Ausgangslage': 'Starting point', 'Drei Reportings (Monatsreporting mit Ist-Zahlen, Forecast zu Monatsbeginn, Quartalsreporting für die Quartalsbilanzen) basieren auf Excel-Zulieferungen aus 11 Ländern. Die Daten kommen an einem fixen Tag, das Reporting muss am nächsten Tag fertig sein. Bisher wurde alles manuell kopiert: rund 2–3 h pro Report, fehleranfällig und abhängig davon, wer weiß, was wohin gehört.': 'Three reporting cycles (monthly actuals, a forecast at the start of each month, and quarterly reporting for the quarterly balance sheets) rely on Excel files from 11 countries. The data arrives on a fixed day and the report is due the next day. Everything used to be copied by hand: roughly 2–3 hours per report, error-prone and dependent on whoever knew what goes where.',
+      'Lösung': 'Solution', 'Excel-Datenverbindungen und VBA-Makros übernehmen die Länderdaten automatisch in die Reports, immer nach demselben festen Ablauf.': 'Excel data connections and VBA macros now pull the country data into the reports automatically, always following the same fixed procedure.',
+      'Ergebnis': 'Result', 'Rund 6 h weniger': 'Around 6 h less', 'manueller Aufwand pro Monat, keine Kopierfehler mehr und keine Abhängigkeit von einzelnen Personen. Die gewonnene Zeit fließt in zusätzliche Analysen und Kommentierungen für die Muttergesellschaft, die der Geschäftsführung vorgelegt werden.': 'manual work per month, no more copy errors and no dependence on individual people. The time saved goes into additional analysis and commentary for the parent company, which is presented to the management board.',
+      'Dashboards vor allem für Operations entwickelt und eingeführt, genutzt von Kolleginnen und Kollegen in mehreren der 11 Länder.': 'Built and rolled out dashboards, mainly for Operations, used by colleagues in several of the 11 countries.',
       'Power BI · Aktualisierung: täglich, automatisch': 'Power BI · Refresh: daily, automatic',
       'Monatliches Reporting an die Geschäftsführung der LTE-Group.': 'Monthly reporting to the LTE-Group management board.', 'Turnus: monatlich': 'Frequency: monthly',
-      'Nebenprojekte (2)': 'Side projects (2)',
-      'Zweisprachige Website (DE/EN) für ein Webdesign-Studio, als einzelne HTML-Datei.': 'Bilingual website (DE/EN) for a web design studio, built as a single HTML file.',
+      'Nebenprojekte (2)': 'Side projects (2)', 'Eigene Projekte, privat und mit KI-Unterstützung entwickelt.': 'Personal projects, built in my own time with the help of AI.',
+      'Zweisprachige Website (DE/EN) für ein Webdesign-Studio-Konzept, aus Interesse gebaut. Kein aktives Angebot.': 'Bilingual website (DE/EN) for a web design studio concept, built out of interest. Not an active business.',
       'Persönliche Web-App mit Supabase-Accounts und Whoop/Apple-Health-Anbindung.': 'Personal web app with Supabase accounts and Whoop/Apple Health integration.',
-      'Lust auf einen Austausch zu': 'Fancy a chat about', 'Controlling oder BI?': 'controlling or BI?',
-      'Ob fachlicher Austausch oder eine spannende neue Perspektive: Ich freue mich über deine Nachricht. Am schnellsten erreichst du mich per E-Mail.': 'Whether it’s an exchange of ideas or an interesting new opportunity, I’m happy to hear from you. Email is the quickest way to reach me.',
+      'Fragen zu': 'Questions about', 'Schreib mir.': 'Drop me a line.', 'Controlling-Automatisierung, Power BI oder KI?': 'controlling automation, Power BI or AI?',
+      'Ich tausche mich gern über Controlling-Automatisierung, Power BI, Konzernreporting und den Einsatz von KI aus, oder über eine spannende neue Perspektive. Am schnellsten erreichst du mich per E-Mail.': 'I’m always happy to talk about controlling automation, Power BI, group reporting and the use of AI, or about an interesting new opportunity. Email is the quickest way to reach me.',
+      'Außerdem arbeite ich viel mit KI: Privat entwickle ich damit Websites und Apps, zwei davon findest du unter Projekte.': 'I also work a lot with AI: in my own time I use it to build websites and apps, two of which you’ll find under Projects.',
       'kontakt.vcf': 'contact.vcf', 'E-Mail': 'Email', 'Kopieren': 'Copy', 'Kopiert': 'Copied', 'Standort': 'Location', 'Neudörfl, Österreich': 'Neudörfl, Austria',
-      'Kontaktdaten speichern': 'Save contact', 'Stand: Dezember 2026': 'Last updated: December 2026',
-      'Ausgleich finde ich im Sport. Ich trainiere fünf bis sechs Tage pro Woche, und das ist ein großer Teil meines Lebens: Laufen, Kraft- und Hyrox-Training, Tennis, Radfahren und im Winter regelmäßig Eisbaden.': 'Sport is my balance. I train five to six days a week, and it is a big part of my life: running, strength and Hyrox training, tennis, cycling and, in winter, regular ice baths.',
+      'Kontaktdaten speichern (.vcf)': 'Save contact (.vcf)', 'Stand: Dezember 2026': 'Last updated: December 2026',
+      'Ausgleich finde ich im Sport: fünf bis sechs Trainingstage pro Woche.': 'Sport is my balance: five to six training days a week.',
       'Sport': 'Sports', 'Laufen': 'Running', 'pro Woche': 'per week', 'Kraft': 'Strength', 'pro Woche: Strength & Conditioning, Calisthenics, Hyrox': 'per week: strength & conditioning, calisthenics, Hyrox',
       'im Sommer wöchentlich, im Winter mindestens einmal im Monat': 'weekly in summer, at least once a month in winter', 'Rad': 'Bike', 'Radtouren zu zweit': 'bike rides for two', 'Eis': 'Ice', 'im Winter wöchentlich Eisbaden': 'weekly ice baths in winter',
       'Impressum & Datenschutz': 'Legal notice & privacy', 'Offenlegung gemäß § 25 MedienG': 'Disclosure under § 25 Austrian Media Act (MedienG)',
