@@ -20,9 +20,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/space-grotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-mono-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-mono-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-mono-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/space-grotesk-var-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/space-grotesk-var-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -234,6 +240,14 @@
   .card-actions .btn { flex: 1 1 200px; }
   .giant { font-family: var(--display); font-size: min(10.8vw, 140px); font-weight: 700; letter-spacing: -.03em; line-height: .8; text-align: center; white-space: nowrap; margin: 36px 0 calc(-40px - .12em);
     background: linear-gradient(180deg, rgba(242,239,230,.13), rgba(242,239,230,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; pointer-events: none; }
+  .foot a { color: inherit; text-underline-offset: 3px; }
+  .foot a:hover { color: var(--text); }
+  .legal { display: none; margin-top: 24px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; line-height: 1.6; color: var(--muted); scroll-margin-top: 88px; }
+  .legal:target { display: block; }
+  .legal h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+  .legal h3:not(:first-child) { margin-top: 22px; }
+  .legal p + p { margin-top: 6px; }
+  .legal a { color: var(--text); text-underline-offset: 3px; word-break: break-word; }
   footer.foot { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
   @media (min-width: 640px) {
@@ -464,8 +478,20 @@
     </div>
     <footer class="foot">
       <span>© <span id="year">2026</span> Alexander Stelzer</span>
+      <a href="#impressum">Impressum &amp; Datenschutz</a>
       <span>Stand: Dezember 2026</span>
     </footer>
+    <div class="legal" id="impressum">
+      <h3>Offenlegung gemäß § 25 MedienG</h3>
+      <p>Medieninhaber: Alexander Stelzer, Neudörfl, Österreich</p>
+      <p>Kontakt: <a href="mailto:alex.stelzer99@gmail.com">alex.stelzer99@gmail.com</a></p>
+      <p>Grundlegende Richtung: Persönliche Website zur beruflichen Selbstdarstellung.</p>
+      <h3>Datenschutz</h3>
+      <p>Diese Website setzt keine Cookies, verwendet kein Tracking und lädt keine Inhalte von Drittanbietern. Bereitgestellt wird sie über GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse.</p>
+      <p>Die gewählte Sprache (DE/EN) wird nur lokal in deinem Browser gespeichert.</p>
+      <p>Wenn du mir eine E-Mail schreibst, verwende ich deine Angaben nur, um deine Anfrage zu beantworten.</p>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Beschwerde bei der österreichischen Datenschutzbehörde. Anfragen bitte an die oben genannte E-Mail-Adresse.</p>
+    </div>
     <div class="giant" aria-hidden="true">Alexander Stelzer</div>
   </div>
 </section>
@@ -518,6 +544,13 @@
       'Ich bin offen für Rollen im Raum Wien und Wiener Neustadt. Am schnellsten erreichst du mich per E-Mail.': 'I’m open to roles in the Vienna and Wiener Neustadt area. Email is the quickest way to reach me.',
       'kontakt.vcf': 'contact.vcf', 'E-Mail': 'Email', 'Kopieren': 'Copy', 'Kopiert': 'Copied', 'Standort': 'Location', 'Neudörfl, Österreich': 'Neudörfl, Austria',
       'Kontaktdaten speichern': 'Save contact', 'Stand: Dezember 2026': 'Last updated: December 2026',
+      'Impressum & Datenschutz': 'Legal notice & privacy', 'Offenlegung gemäß § 25 MedienG': 'Disclosure under § 25 Austrian Media Act (MedienG)',
+      'Medieninhaber: Alexander Stelzer, Neudörfl, Österreich': 'Media owner: Alexander Stelzer, Neudörfl, Austria', 'Kontakt:': 'Contact:',
+      'Grundlegende Richtung: Persönliche Website zur beruflichen Selbstdarstellung.': 'Editorial line: personal website presenting my professional profile.', 'Datenschutz': 'Privacy',
+      'Diese Website setzt keine Cookies, verwendet kein Tracking und lädt keine Inhalte von Drittanbietern. Bereitgestellt wird sie über GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse.': 'This website sets no cookies, uses no tracking and loads no third-party content. It is served via GitHub Pages (GitHub Inc., USA). When you visit, GitHub processes technically necessary data such as your IP address.',
+      'Die gewählte Sprache (DE/EN) wird nur lokal in deinem Browser gespeichert.': 'Your language choice (DE/EN) is stored only locally in your browser.',
+      'Wenn du mir eine E-Mail schreibst, verwende ich deine Angaben nur, um deine Anfrage zu beantworten.': 'If you email me, I use your details only to reply to your enquiry.',
+      'Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Beschwerde bei der österreichischen Datenschutzbehörde. Anfragen bitte an die oben genannte E-Mail-Adresse.': 'You have the right to access, rectification, erasure and restriction of processing, and to lodge a complaint with the Austrian Data Protection Authority. Please send requests to the email address above.',
       // Kopf
       'Alexander Stelzer, Financial Controller in der Bahnlogistik (LTE-Group): automatisiertes Controlling-Reporting mit Excel/VBA und Power-BI-Dashboards. Offen für Controlling- und BI-Rollen im Raum Wien / Wiener Neustadt.': 'Alexander Stelzer, Financial Controller in rail logistics (LTE-Group): automated controlling reports with Excel/VBA and Power BI dashboards. Open to controlling and BI roles in the Vienna / Wiener Neustadt area.',
       'Alexander Stelzer · Financial Controller in der Bahnlogistik': 'Alexander Stelzer · Financial Controller in rail logistics',
