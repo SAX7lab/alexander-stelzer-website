@@ -12,7 +12,7 @@
 <meta property="og:locale:alternate" content="en_GB">
 <link rel="alternate" hreflang="de" href="https://alexander-stelzer-website-0194a50cc.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://alexander-stelzer-website-0194a50cc.vercel.app/?lang=en">
-<meta property="og:title" content="Alexander Stelzer · Controlling-Automatisierung mit Power BI und VBA">
+<meta property="og:title" content="Alexander Stelzer · Financial Controller in der Bahnlogistik">
 <meta property="og:description" content="Financial Controller in der Bahnlogistik (LTE-Group). Offen für Controlling- und BI-Rollen im Raum Wien / Wiener Neustadt.">
 <meta property="og:url" content="https://alexander-stelzer-website-0194a50cc.vercel.app/">
 <meta property="og:image" content="https://alexander-stelzer-website-0194a50cc.vercel.app/img/og-image.jpg">
@@ -214,7 +214,7 @@
   .side-list span { color: var(--muted); font-size: 15px; }
 
   /* Kontakt */
-  .contact { padding: 88px 0 40px; background: var(--bg-deep); }
+  .contact { padding: 88px 0 40px; background: var(--bg-deep); overflow: hidden; }
   .contact-grid { display: flex; flex-direction: column; gap: 40px; }
   .contact-copy, .contact-card { min-width: 0; }
   .contact h2 { font-size: clamp(38px, 6vw, 72px); line-height: .98; letter-spacing: -.035em; font-weight: 700; margin: 16px 0 20px; text-wrap: balance; }
@@ -232,6 +232,8 @@
   .copy:hover { color: var(--text); border-color: var(--muted); }
   .card-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 20px; border-top: 1px solid var(--line); background: var(--bg); }
   .card-actions .btn { flex: 1 1 200px; }
+  .giant { font-family: var(--display); font-size: min(10.8vw, 140px); font-weight: 700; letter-spacing: -.03em; line-height: .8; text-align: center; white-space: nowrap; margin: 36px 0 calc(-40px - .12em);
+    background: linear-gradient(180deg, rgba(242,239,230,.13), rgba(242,239,230,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; pointer-events: none; }
   footer.foot { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
   @media (min-width: 640px) {
@@ -285,9 +287,9 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="label status">Offen für Controlling- &amp; BI-Rollen · Raum Wien / Wiener Neustadt</p>
-        <p class="hero-name"><b>Alexander Stelzer, MA</b> · Financial Controller</p>
-        <h1 id="hero-title">Ich automatisiere Controlling-Reporting mit Power BI und VBA.</h1>
-        <p class="positioning">Financial Controller in der Bahnlogistik bei der <strong>LTE Logistik- und Transport GmbH (LTE-Group)</strong>. Zuletzt: 15 h manueller Monatsaufwand im Controlling eliminiert.</p>
+        <p class="hero-name"><b>Alexander Stelzer, MA</b></p>
+        <h1 id="hero-title">Financial Controller in der Bahnlogistik.</h1>
+        <p class="positioning">Ich automatisiere Controlling-Reporting mit Excel/VBA und Power BI, aktuell bei der <strong>LTE Logistik- und Transport GmbH (LTE-Group)</strong>. Zuletzt: rund 6 h manuellen Aufwand pro Monat im Controlling eingespart.</p>
         <div class="hero-actions">
           <a class="btn btn-amber" href="mailto:alex.stelzer99@gmail.com?subject=Anfrage%20%C3%BCber%20Website">E-Mail schreiben <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="alexander-stelzer-cv.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>
@@ -308,9 +310,9 @@
 
   <section aria-label="Kennzahlen">
     <dl class="wrap kpis">
-      <div class="kpi"><dt class="kpi-label">weniger manueller Aufwand pro Monat durch automatisierte Controlling-Prozesse. <a href="#fallstudie">Zur Fallstudie</a></dt><dd class="kpi-value">15 h</dd></div>
+      <div class="kpi"><dt class="kpi-label">weniger manueller Aufwand pro Monat durch automatisierte Controlling-Prozesse. <a href="#fallstudie">Zur Fallstudie</a></dt><dd class="kpi-value">~6 h</dd></div>
       <div class="kpi"><dt class="kpi-label">Jahre Berufserfahrung in Controlling, Audit, Buchhaltung und IT-Analyse</dt><dd class="kpi-value">5+</dd></div>
-      <div class="kpi"><dt class="kpi-label">aktive Dashboards mit <span class="todo">[Anzahl]</span> Nutzern im Reporting</dt><dd class="kpi-value"><span class="todo">[Anzahl]</span></dd></div>
+      <div class="kpi"><dt class="kpi-label">Power-BI-Reports im regelmäßigen Einsatz</dt><dd class="kpi-value">5</dd></div>
     </dl>
   </section>
 
@@ -408,16 +410,16 @@
           <span class="project-tag">Fallstudie · LTE-Group · Automatisierung</span>
           <h3>Controlling-Automatisierung</h3>
           <dl class="case">
-            <div><dt>Ausgangslage</dt><dd><span class="todo">[Prozess]</span> lief manuell, Aufwand vorher <span class="todo">[x] h</span> pro Monat.</dd></div>
-            <div><dt>Lösung</dt><dd>Power BI und Excel/VBA. <span class="todo">[Vorgehen in einem Satz]</span></dd></div>
-            <div><dt>Ergebnis</dt><dd><strong>15 h weniger</strong> manueller Aufwand pro Monat. <span class="todo">[Fehlerquote oder Durchlaufzeit]</span></dd></div>
+            <div><dt>Ausgangslage</dt><dd>Drei Reportings (Monatsreporting mit Ist-Zahlen, Forecast zu Monatsbeginn, Quartalsreporting für die Quartalsbilanzen) basieren auf Excel-Zulieferungen aus 11 Ländern. Bisher wurden alle Daten manuell in die Reports kopiert, rund 2–3 h pro Report.</dd></div>
+            <div><dt>Lösung</dt><dd>Excel-Datenverbindungen und VBA-Makros übernehmen die Länderdaten automatisch in die Reports.</dd></div>
+            <div><dt>Ergebnis</dt><dd><strong>Rund 6 h weniger</strong> manueller Aufwand pro Monat, weniger Fehler durch Copy-Paste.</dd></div>
           </dl>
         </li>
         <li class="project">
           <span class="project-tag">LTE-Group · BI</span>
           <h3>BI-Dashboards</h3>
-          <p>Dashboards für das Performance-Tracking entwickelt und eingeführt. <span class="todo">[anonymisierter Screenshot]</span></p>
-          <span class="project-foot">Power BI · Aktualisierung: <span class="todo">[z. B. täglich]</span></span>
+          <p>Dashboards für das Performance-Tracking entwickelt und eingeführt.</p>
+          <span class="project-foot">Power BI · Aktualisierung: täglich, automatisch</span>
         </li>
         <li class="project">
           <span class="project-tag">LTE-Group · Reporting</span>
@@ -464,6 +466,7 @@
       <span>© <span id="year">2026</span> Alexander Stelzer</span>
       <span>Stand: Dezember 2026</span>
     </footer>
+    <div class="giant" aria-hidden="true">Alexander Stelzer</div>
   </div>
 </section>
 
@@ -474,9 +477,9 @@
     var EN = {
       'Hauptnavigation': 'Main navigation', 'Über mich': 'About', 'Erfahrung': 'Experience', 'Projekte': 'Projects', 'Kontakt': 'Contact',
       'Offen für Controlling- & BI-Rollen · Raum Wien / Wiener Neustadt': 'Open to controlling & BI roles · Vienna / Wiener Neustadt area',
-      'Ich automatisiere Controlling-Reporting mit Power BI und VBA.': 'I automate controlling reports with Power BI and VBA.',
-      'Financial Controller in der Bahnlogistik bei der': 'Financial Controller in rail logistics at',
-      '. Zuletzt: 15 h manueller Monatsaufwand im Controlling eliminiert.': '. Most recently: eliminated 15 hours of manual controlling work per month.',
+      'Financial Controller in der Bahnlogistik.': 'Financial Controller in rail logistics.',
+      'Ich automatisiere Controlling-Reporting mit Excel/VBA und Power BI, aktuell bei der': 'I automate controlling reports with Excel/VBA and Power BI, currently at',
+      '. Zuletzt: rund 6 h manuellen Aufwand pro Monat im Controlling eingespart.': '. Most recently: saved around 6 hours of manual controlling work per month.',
       'E-Mail schreiben': 'Send an email', 'Lebenslauf (PDF)': 'CV (PDF, German)',
       'Neudörfl · Raum Wiener Neustadt, AT': 'Neudörfl · Wiener Neustadt area, Austria', 'Deutsch · Englisch': 'German · English',
       'Porträt von Alexander Stelzer im weißen Hemd vor hellgrauem Studiohintergrund': 'Portrait of Alexander Stelzer in a white shirt against a light grey studio background',
@@ -484,7 +487,7 @@
       'weniger manueller Aufwand pro Monat durch automatisierte Controlling-Prozesse.': 'less manual work per month through automated controlling processes.',
       'Zur Fallstudie': 'See the case study',
       'Jahre Berufserfahrung in Controlling, Audit, Buchhaltung und IT-Analyse': 'years of experience in controlling, audit, accounting and IT analysis',
-      'aktive Dashboards mit': 'active dashboards with', '[Anzahl]': '[number]', 'Nutzern im Reporting': 'users in reporting',
+      'Power-BI-Reports im regelmäßigen Einsatz': 'Power BI reports in regular use',
       'Vom Maschinenbau ins Controlling.': 'From mechanical engineering to controlling.',
       'Ich bin Alex und arbeite als Financial Controller bei der LTE-Group, einem europäischen Bahnlogistik-Unternehmen. Dort baue ich die BI-Dashboards, automatisiere Controlling-Prozesse und erstelle das monatliche Reporting für die Geschäftsführung.': 'I’m Alex, a Financial Controller at LTE-Group, a European rail logistics company. I build the BI dashboards there, automate controlling processes and prepare the monthly reporting for the management board.',
       'Angefangen habe ich an der HTL Wiener Neustadt mit Maschinenbau und Schwerpunkt Automatisierungstechnik. Danach kamen der Bachelor Business Consultancy International (International Accounting & Finance) und berufsbegleitend der Master in Controlling & Business Intelligence an der FH Wiener Neustadt.': 'I started in mechanical engineering with a focus on automation technology at HTL Wiener Neustadt, a technical college. Then came a bachelor’s in Business Consultancy International (International Accounting & Finance) and, alongside work, a master’s in Controlling & Business Intelligence at FH Wiener Neustadt, a university of applied sciences.',
@@ -501,12 +504,12 @@
       'Team BCI Finance der FH Wiener Neustadt · Platz 14 in Europa, Platz 33 weltweit · dazu Bloomberg Market Concepts Zertifikat': 'BCI Finance team, FH Wiener Neustadt · 14th in Europe, 33rd worldwide · plus Bloomberg Market Concepts certificate',
       'HTL Maschinenbau, Automatisierungstechnik': 'HTL Mechanical Engineering, Automation Technology',
       'Was ich gebaut habe': 'What I’ve built', 'Arbeit aus dem Controlling der LTE-Group.': 'Work from the controlling team at LTE-Group.',
-      'Fallstudie · LTE-Group · Automatisierung': 'Case study · LTE-Group · Automation', 'Controlling-Automatisierung': 'Controlling automation',
-      'Ausgangslage': 'Starting point', '[Prozess]': '[process]', 'lief manuell, Aufwand vorher': 'ran manually, effort before', 'pro Monat.': 'per month.',
-      'Lösung': 'Solution', 'Power BI und Excel/VBA.': 'Power BI and Excel/VBA.', '[Vorgehen in einem Satz]': '[approach in one sentence]',
-      'Ergebnis': 'Result', '15 h weniger': '15 h less', 'manueller Aufwand pro Monat.': 'manual work per month.', '[Fehlerquote oder Durchlaufzeit]': '[error rate or lead time]',
+      'Fallstudie · LTE-Group · Automatisierung': 'Case study · LTE-Group · Automation', 'Controlling-Automatisierung': 'Controlling automation', 'BI-Dashboards': 'BI dashboards', 'Management-Reporting': 'Management reporting',
+      'Ausgangslage': 'Starting point', 'Drei Reportings (Monatsreporting mit Ist-Zahlen, Forecast zu Monatsbeginn, Quartalsreporting für die Quartalsbilanzen) basieren auf Excel-Zulieferungen aus 11 Ländern. Bisher wurden alle Daten manuell in die Reports kopiert, rund 2–3 h pro Report.': 'Three reporting cycles (monthly actuals, a forecast at the start of each month, and quarterly reporting for the quarterly balance sheets) rely on Excel files from 11 countries. All data used to be copied into the reports by hand, roughly 2–3 hours per report.',
+      'Lösung': 'Solution', 'Excel-Datenverbindungen und VBA-Makros übernehmen die Länderdaten automatisch in die Reports.': 'Excel data connections and VBA macros now pull the country data into the reports automatically.',
+      'Ergebnis': 'Result', 'Rund 6 h weniger': 'Around 6 h less', 'manueller Aufwand pro Monat, weniger Fehler durch Copy-Paste.': 'manual work per month, and fewer copy-paste errors.',
       'Dashboards für das Performance-Tracking entwickelt und eingeführt.': 'Built and rolled out dashboards for performance tracking.',
-      '[anonymisierter Screenshot]': '[anonymised screenshot]', 'Power BI · Aktualisierung:': 'Power BI · Refresh:', '[z. B. täglich]': '[e.g. daily]',
+      'Power BI · Aktualisierung: täglich, automatisch': 'Power BI · Refresh: daily, automatic',
       'Monatliches Reporting an die Geschäftsführung der LTE-Group.': 'Monthly reporting to the LTE-Group management board.', 'Turnus: monatlich': 'Frequency: monthly',
       'Nebenprojekte (2)': 'Side projects (2)',
       'Zweisprachige Website (DE/EN) für ein Webdesign-Studio, als einzelne HTML-Datei.': 'Bilingual website (DE/EN) for a web design studio, built as a single HTML file.',
@@ -517,7 +520,7 @@
       'Kontaktdaten speichern': 'Save contact', 'Stand: Dezember 2026': 'Last updated: December 2026',
       // Kopf
       'Alexander Stelzer, Financial Controller in der Bahnlogistik (LTE-Group): automatisiertes Controlling-Reporting mit Power BI und VBA. Offen für Controlling- und BI-Rollen im Raum Wien / Wiener Neustadt.': 'Alexander Stelzer, Financial Controller in rail logistics (LTE-Group): automated controlling reports with Power BI and VBA. Open to controlling and BI roles in the Vienna / Wiener Neustadt area.',
-      'Alexander Stelzer · Controlling-Automatisierung mit Power BI und VBA': 'Alexander Stelzer · Controlling automation with Power BI and VBA',
+      'Alexander Stelzer · Financial Controller in der Bahnlogistik': 'Alexander Stelzer · Financial Controller in rail logistics',
       'Financial Controller in der Bahnlogistik (LTE-Group). Offen für Controlling- und BI-Rollen im Raum Wien / Wiener Neustadt.': 'Financial Controller in rail logistics (LTE-Group). Open to controlling and BI roles in the Vienna / Wiener Neustadt area.'
     };
     var MAIL_SUBJECT = { de: 'Anfrage über Website', en: 'Enquiry via your website' };
