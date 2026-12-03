@@ -21,6 +21,6 @@ Kein Build-Schritt nötig: Jeder Push auf `main` geht über GitHub Pages live.
 
 ## Offene Punkte
 
-- [ ] Lebenslauf-PDF verkleinern (derzeit 1,6 MB)
+- [ ] Lebenslauf inhaltlich aktualisieren (15 h → ~6 h, Master abgeschlossen, „Tableu", „What You Bring", Gamma-Badge)
 
 © Alexander Stelzer. Alle Rechte vorbehalten.
