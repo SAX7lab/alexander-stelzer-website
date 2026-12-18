@@ -8,7 +8,10 @@ Live: https://alexanderstelzer.at (GitHub Pages)
 ## Aufbau
 
 ```
-index.html                 die ganze Seite: Markup, CSS, JavaScript (DE/EN)
+index.html                 die ganze Seite auf Deutsch: Markup, CSS, JavaScript (EN-Wörterbuch)
+en.html                    englische Fassung unter /en, von build.py aus index.html erzeugt (nicht von Hand ändern)
+404.html                   Fehlerseite (DE/EN)
+robots.txt, sitemap.xml    für Suchmaschinen, von build.py erzeugt
 CNAME                      eigene Domain für GitHub Pages
 favicon.svg                AS-Monogramm
 fonts/                     Space Grotesk, IBM Plex Mono (selbst gehostet, SIL OFL 1.1)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alexander Stelzer</title>
+<title>Alexander Stelzer · Financial Controller · Controlling & Power BI</title>
 <meta name="description" content="Alexander Stelzer, Financial Controller in der Bahnlogistik (LTE-Group): automatisiertes Controlling-Reporting mit Excel/VBA und Power-BI-Dashboards. Raum Wien / Wiener Neustadt.">
 <meta name="theme-color" content="#090D0B">
 <link rel="canonical" href="https://alexanderstelzer.at/">
@@ -11,7 +11,8 @@
 <meta property="og:locale" content="de_AT">
 <meta property="og:locale:alternate" content="en_GB">
 <link rel="alternate" hreflang="de" href="https://alexanderstelzer.at/">
-<link rel="alternate" hreflang="en" href="https://alexanderstelzer.at/?lang=en">
+<link rel="alternate" hreflang="en" href="https://alexanderstelzer.at/en">
+<link rel="alternate" hreflang="x-default" href="https://alexanderstelzer.at/">
 <meta property="og:title" content="Alexander Stelzer · Financial Controller in der Bahnlogistik">
 <meta property="og:description" content="Financial Controller in der Bahnlogistik (LTE-Group). Controlling, BI und Automatisierung im Raum Wien / Wiener Neustadt.">
 <meta property="og:url" content="https://alexanderstelzer.at/">
@@ -112,14 +113,14 @@
   .btn-sm { padding: 8px 14px; font-size: 14px; }
   .head-right { display: flex; align-items: center; gap: 12px; }
   .lang { display: flex; border: 1px solid var(--line); border-radius: 6px; padding: 2px; }
-  .lang button { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; min-width: 36px; height: 30px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
-  .lang button:hover { color: var(--text); }
-  .lang button[aria-pressed="true"] { background: var(--line); color: var(--amber); }
+  .lang a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; min-width: 36px; height: 30px; padding: 0 8px; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+  .lang a:hover { color: var(--text); }
+  .lang a[aria-current="page"] { background: var(--line); color: var(--amber); }
   .brand { white-space: nowrap; }
   @media (max-width: 420px) {
     header.top .wrap { gap: 10px; }
     .head-right { gap: 8px; }
-    .lang button { min-width: 30px; padding: 0 6px; }
+    .lang a { min-width: 30px; padding: 0 6px; }
     header.top .btn-sm { padding: 8px 10px; }
   }
 
@@ -298,8 +299,8 @@
     </nav>
     <div class="head-right">
       <div class="lang" role="group" aria-label="Sprache / Language">
-        <button type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
-        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+        <a href="./" hreflang="de" lang="de" aria-current="page">DE</a>
+        <a href="en" hreflang="en" lang="en">EN</a>
       </div>
       <a class="btn btn-amber btn-sm" href="#kontakt">Kontakt</a>
     </div>
@@ -512,7 +513,6 @@
       <p>Grundlegende Richtung: Persönliche Website zur beruflichen Selbstdarstellung.</p>
       <h3>Datenschutz</h3>
       <p>Diese Website setzt keine Cookies, verwendet kein Tracking und lädt keine Inhalte von Drittanbietern. Bereitgestellt wird sie über GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse.</p>
-      <p>Die gewählte Sprache (DE/EN) wird nur lokal in deinem Browser gespeichert.</p>
       <p>Wenn du mir eine E-Mail schreibst, verwende ich deine Angaben nur, um deine Anfrage zu beantworten.</p>
       <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Beschwerde bei der österreichischen Datenschutzbehörde. Anfragen bitte an die oben genannte E-Mail-Adresse.</p>
     </div>
@@ -577,7 +577,6 @@
       'Medieninhaber: Alexander Stelzer, Neudörfl, Österreich': 'Media owner: Alexander Stelzer, Neudörfl, Austria', 'Kontakt:': 'Contact:',
       'Grundlegende Richtung: Persönliche Website zur beruflichen Selbstdarstellung.': 'Editorial line: personal website presenting my professional profile.', 'Datenschutz': 'Privacy',
       'Diese Website setzt keine Cookies, verwendet kein Tracking und lädt keine Inhalte von Drittanbietern. Bereitgestellt wird sie über GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse.': 'This website sets no cookies, uses no tracking and loads no third-party content. It is served via GitHub Pages (GitHub Inc., USA). When you visit, GitHub processes technically necessary data such as your IP address.',
-      'Die gewählte Sprache (DE/EN) wird nur lokal in deinem Browser gespeichert.': 'Your language choice (DE/EN) is stored only locally in your browser.',
       'Wenn du mir eine E-Mail schreibst, verwende ich deine Angaben nur, um deine Anfrage zu beantworten.': 'If you email me, I use your details only to reply to your enquiry.',
       'Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Beschwerde bei der österreichischen Datenschutzbehörde. Anfragen bitte an die oben genannte E-Mail-Adresse.': 'You have the right to access, rectification, erasure and restriction of processing, and to lodge a complaint with the Austrian Data Protection Authority. Please send requests to the email address above.',
       // Kopf
@@ -606,11 +605,7 @@
       });
       ATTR.forEach(function (t) { t[0].setAttribute(t[1], tr(t[2])); });
       mails.forEach(function (a) { a.href = 'mailto:kontakt@alexanderstelzer.at?subject=' + encodeURIComponent(MAIL_SUBJECT[lang]); });
-      document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     };
-    document.querySelectorAll('.lang button').forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.dataset.lang); try { localStorage.setItem('as.lang', lang); } catch (e) {} });
-    });
 
     var vcf = [
       'BEGIN:VCARD',
@@ -627,12 +622,11 @@
     document.getElementById('vcard').href = URL.createObjectURL(new Blob([vcf], { type: 'text/vcard;charset=utf-8' }));
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    /* Startsprache: ?lang=en im Link vor gespeicherter Wahl vor Deutsch */
-    var saved = null;
-    try { saved = localStorage.getItem('as.lang'); } catch (e) {}
+    /* Sprache: Deutsch unter /, Englisch unter /en (von build.py erzeugt). Alte ?lang=en-Links weiterleiten. */
     var q = null;
     try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-    setLang(q || saved || 'de');
+    if (q === 'en' && lang === 'de') { location.replace('en' + location.hash); return; }
+    setLang(lang);
 
     var btn = document.getElementById('copyMail');
     btn.addEventListener('click', function () {
